@@ -57,3 +57,36 @@ bucket
     }
     ).subscribe();
 ```
+
+## Age Calculator
+This example shows how 100 documents are inserted (users with random ages). Then they are loaded again and their average age is calculated.
+
+### Sync
+
+### Async Java 8
+```java
+// Generate 100 dummy Users with random age
+List<JsonDocument> users = new ArrayList<JsonDocument>();
+for (int i = 0; i < 100; i++) {
+    JsonObject content = JsonObject
+        .empty()
+        .put("username", "user" + i)
+        .put("age", new Random().nextInt(100));
+    users.add(JsonDocument.create("user-" + i, content));
+}
+
+// Store all 100 users in the bucket.
+Observable
+    .from(users)
+    .flatMap(bucket::upsert)
+    .toBlockingObservable().last();
+
+
+// Load all 100 users and print the average age.
+Observable
+    .from(users)
+    .flatMap(user -> bucket.get(user.id()))
+    .map(doc -> doc.content().getInt("age"))
+    .reduce((accum, age) -> accum + age)
+    .subscribe(sum -> System.out.println(sum/100));
+```
