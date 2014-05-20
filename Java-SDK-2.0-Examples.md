@@ -25,10 +25,7 @@ bucket
     .upsert(doc)
     .flatMap(document -> bucket.get("hello"))
     .doOnNext(System.out::println)
-    .flatMap(document -> {
-        System.out.println(Thread.currentThread().getName());
-        return cluster.disconnect();
-    })
+    .flatMap(document -> cluster.disconnect())
     .subscribe();
 ```
 
@@ -55,7 +52,6 @@ bucket
     .flatMap(new Func1<JsonDocument, Observable<Boolean>>() {
         @Override
         public Observable<Boolean> call(JsonDocument document) {
-            System.out.println(Thread.currentThread().getName());
             return cluster.disconnect();
         }
     }
