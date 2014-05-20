@@ -13,6 +13,25 @@ System.out.println(bucket.get("hello").toBlockingObservable().single());
 
 cluster.disconnect().toBlockingObservable().single();
 ```
+
+### Async Java8
+
+```java
+Cluster cluster = new CouchbaseCluster();
+Bucket bucket = cluster.openBucket().toBlockingObservable().single();
+
+Document doc = JsonDocument.create("hello", JsonObject.empty().put("Hello", "World"));
+bucket
+    .upsert(doc)
+    .flatMap(document -> bucket.get("hello"))
+    .doOnNext(System.out::println)
+    .flatMap(document -> {
+        System.out.println(Thread.currentThread().getName());
+        return cluster.disconnect();
+    })
+    .subscribe();
+```
+
 ### Async Java6
 ```java
 Cluster cluster = new CouchbaseCluster();
@@ -41,21 +60,4 @@ bucket
         }
     }
     ).subscribe();
-```
-### Async Java8
-
-```java
-Cluster cluster = new CouchbaseCluster();
-Bucket bucket = cluster.openBucket().toBlockingObservable().single();
-
-Document doc = JsonDocument.create("hello", JsonObject.empty().put("Hello", "World"));
-bucket
-    .upsert(doc)
-    .flatMap(document -> bucket.get("hello"))
-    .doOnNext(System.out::println)
-    .flatMap(document -> {
-        System.out.println(Thread.currentThread().getName());
-        return cluster.disconnect();
-    })
-    .subscribe();
 ```
