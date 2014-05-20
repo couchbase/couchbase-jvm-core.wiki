@@ -1,0 +1,1 @@
+This page covers basic and advanced configuration of the java sdk and the core package.
