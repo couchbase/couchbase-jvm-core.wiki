@@ -1,7 +1,7 @@
-# Hello World
-Shows how to connect, to a simple upsert and get and then disconnect again.
+## Hello World
+Shows how to connect to the cluster, open the `default` bucket, store a document, read it back out again and finally disconnect from the cluster.
 
-## Sync
+### Sync
 ```java
 Cluster cluster = new CouchbaseCluster();
 Bucket bucket = cluster.openBucket().toBlockingObservable().single();
@@ -13,7 +13,7 @@ System.out.println(bucket.get("hello").toBlockingObservable().single());
 
 cluster.disconnect().toBlockingObservable().single();
 ```
-## Async Java6
+### Async Java6
 ```java
 Cluster cluster = new CouchbaseCluster();
 Bucket bucket = cluster.openBucket().toBlockingObservable().single();
@@ -42,7 +42,7 @@ bucket
     }
     ).subscribe();
 ```
-## Async Java8
+### Async Java8
 
 ```java
 Cluster cluster = new CouchbaseCluster();
