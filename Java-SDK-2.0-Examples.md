@@ -62,6 +62,30 @@ bucket
 This example shows how 100 documents are inserted (users with random ages). Then they are loaded again and their average age is calculated.
 
 ### Sync
+```java
+// Generate 100 dummy Users with random age
+List<JsonDocument> users = new ArrayList<JsonDocument>();
+for (int i = 0; i < 100; i++) {
+    JsonObject content = JsonObject
+        .empty()
+        .put("username", "user" + i)
+        .put("age", new Random().nextInt(100));
+    users.add(JsonDocument.create("user-" + i, content));
+}
+
+// Store all 100 users in the bucket.
+for (JsonDocument user : users) {
+    bucket.upsert(user).toBlockingObservable().single();
+}
+
+// Load all 100 users and print the average age.
+int sum = 0;
+for (JsonDocument user : users) {
+    JsonDocument doc = bucket.get(user.id()).toBlockingObservable().single();
+    sum += doc.content().getInt("age");
+}
+System.out.println(sum / 100);
+```
 
 ### Async Java 8
 ```java
@@ -80,7 +104,6 @@ Observable
     .from(users)
     .flatMap(bucket::upsert)
     .toBlockingObservable().last();
-
 
 // Load all 100 users and print the average age.
 Observable
