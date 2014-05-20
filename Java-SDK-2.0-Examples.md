@@ -14,7 +14,7 @@ System.out.println(bucket.get("hello").toBlockingObservable().single());
 cluster.disconnect().toBlockingObservable().single();
 ```
 
-### Async Java8
+### Async Java 8
 
 ```java
 Cluster cluster = new CouchbaseCluster();
@@ -32,7 +32,7 @@ bucket
     .subscribe();
 ```
 
-### Async Java6
+### Async Java 6&7
 ```java
 Cluster cluster = new CouchbaseCluster();
 Bucket bucket = cluster.openBucket().toBlockingObservable().single();
