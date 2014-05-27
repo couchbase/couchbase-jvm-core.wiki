@@ -1,3 +1,6 @@
+* [Hello World](#hello-world)
+* [Age Calculator](#age-calculator)
+
 ## Hello World
 Shows how to connect to the cluster, open the `default` bucket, store a document, read it back out again and finally disconnect from the cluster.
 
