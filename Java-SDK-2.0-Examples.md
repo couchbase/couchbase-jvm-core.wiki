@@ -135,3 +135,5 @@ query
     .count()
     .subscribe(c -> System.out.println("Number of Breweries: " + c));
 ```
+
+Of course you could do this with N1QL directly if you remove the limit like `select count(*) from beer-sample group by type;`.
