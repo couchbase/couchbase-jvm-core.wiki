@@ -1,5 +1,6 @@
-* [Hello World](#hello-world)
-* [Age Calculator](#age-calculator)
+* [Hello World](#hello-world): Shows a basic get/set hello world.
+* [Age Calculator](#age-calculator): Stores and loads users, calculates their average age.
+* [N1QL Query](#n1ql-query): Queries beer-sample and counts beers/breweries by grouping them in a stream.
 
 ## Hello World
 Shows how to connect to the cluster, open the `default` bucket, store a document, read it back out again and finally disconnect from the cluster.
