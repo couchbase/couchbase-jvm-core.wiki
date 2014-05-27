@@ -113,3 +113,25 @@ Observable
     .reduce((accum, age) -> accum + age)
     .subscribe(sum -> System.out.println(sum/100));
 ```
+
+## N1QL Query
+This example shows how to run a N1QL query and split up the results in 2 streams, counting beers and breweries based on the type field in the JSON.
+
+```java
+System.setProperty("com.couchbase.client.queryEnabled", "true");
+
+Cluster cluster = new CouchbaseCluster();
+Bucket bucket = cluster.openBucket("beer-sample").toBlockingObservable().single();
+
+Observable<QueryResult> query = bucket.query(Query.raw("select * from beer-sample limit 200"));
+
+query
+    .filter(result -> result.value().getString("type").equals("beer"))
+    .count()
+    .subscribe(c -> System.out.println("Number of Beers: " + c));
+
+query
+    .filter(result -> result.value().getString("type").equals("brewery"))
+    .count()
+    .subscribe(c -> System.out.println("Number of Breweries: " + c));
+```
