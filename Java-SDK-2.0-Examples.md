@@ -137,3 +137,17 @@ query
 ```
 
 Of course you could do this with N1QL directly if you remove the limit like `select type, count(*) as cnt from beer-sample group by type;`.
+
+Btw, you can even make that dynamic by using the Rx `groupBy` operator:
+
+```java
+Observable<QueryResult> query = bucket.query(Query.raw("select * from beer-sample limit 200"));
+
+query
+    .groupBy(queryResult -> queryResult.value().getString("type"))
+    .subscribe(o ->
+        o.count().subscribe(c -> System.out.println(o.getKey() + ": " + c))
+    );
+```
+
+This returns a new `Observable` for each "type" value and then we count each item emitted by that one and print it. Nice, isn't it?
