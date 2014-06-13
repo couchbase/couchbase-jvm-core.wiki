@@ -8,21 +8,21 @@ Shows how to connect to the cluster, open the `default` bucket, store a document
 ### Sync
 ```java
 Cluster cluster = new CouchbaseCluster();
-Bucket bucket = cluster.openBucket().toBlockingObservable().single();
+Bucket bucket = cluster.openBucket().toBlocking().single();
 
 Document doc = JsonDocument.create("hello", JsonObject.empty().put("Hello", "World"));
-bucket.upsert(doc).toBlockingObservable().single();
+bucket.upsert(doc).toBlocking().single();
 
-System.out.println(bucket.get("hello").toBlockingObservable().single());
+System.out.println(bucket.get("hello").toBlocking().single());
 
-cluster.disconnect().toBlockingObservable().single();
+cluster.disconnect().toBlocking().single();
 ```
 
 ### Async Java 8
 
 ```java
 Cluster cluster = new CouchbaseCluster();
-Bucket bucket = cluster.openBucket().toBlockingObservable().single();
+Bucket bucket = cluster.openBucket().toBlocking().single();
 
 Document doc = JsonDocument.create("hello", JsonObject.empty().put("Hello", "World"));
 bucket
@@ -36,7 +36,7 @@ bucket
 ### Async Java 6&7
 ```java
 Cluster cluster = new CouchbaseCluster();
-Bucket bucket = cluster.openBucket().toBlockingObservable().single();
+Bucket bucket = cluster.openBucket().toBlocking().single();
 
 Document doc = JsonDocument.create("hello", JsonObject.empty().put("Hello", "World"));
 bucket
@@ -79,13 +79,13 @@ for (int i = 0; i < 100; i++) {
 
 // Store all 100 users in the bucket.
 for (JsonDocument user : users) {
-    bucket.upsert(user).toBlockingObservable().single();
+    bucket.upsert(user).toBlocking().single();
 }
 
 // Load all 100 users and print the average age.
 int sum = 0;
 for (JsonDocument user : users) {
-    JsonDocument doc = bucket.get(user.id()).toBlockingObservable().single();
+    JsonDocument doc = bucket.get(user.id()).toBlocking().single();
     sum += doc.content().getInt("age");
 }
 System.out.println(sum / 100);
@@ -107,7 +107,7 @@ for (int i = 0; i < 100; i++) {
 Observable
     .from(users)
     .flatMap(bucket::upsert)
-    .toBlockingObservable().last();
+    .toBlocking().last();
 
 // Load all 100 users and print the average age.
 Observable
@@ -125,7 +125,7 @@ This example shows how to run a N1QL query and split up the results in 2 streams
 System.setProperty("com.couchbase.client.queryEnabled", "true");
 
 Cluster cluster = new CouchbaseCluster();
-Bucket bucket = cluster.openBucket("beer-sample").toBlockingObservable().single();
+Bucket bucket = cluster.openBucket("beer-sample").toBlocking().single();
 
 Observable<QueryResult> query = bucket.query(Query.raw("select * from beer-sample limit 200"));
 
