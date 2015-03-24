@@ -19,3 +19,9 @@ Now in practice what this means that any given system you deploy into production
 > keeps the system stable.
 >
 > or expressed algebraically: **λ = L/W**
+
+So if we have determined that requests take 500ms to process and we can have 1000 concurrent users, our maximum arrival rate of 2 requests per ms or 2000 requests per second. Anything above that will put the system into an overload condition.
+
+Now when you are running into this condition you have two options: accept the request and form a queue or immediately reject the request. If you are deciding to queue up request and your arrival rate outpaces the processing time for a longer period, the queue will keep growing. Here is the problem with it:
+
+The calling system has no idea that a queue has been forming and it will see longer and longer response times. 
