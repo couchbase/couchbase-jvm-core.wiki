@@ -9,6 +9,13 @@ A theorem stated by [John Little](http://en.wikipedia.org/wiki/John_Little_(acad
 
 > The long-term average number of customers in a stable system L is equal to the long-term average effective arrival > rate, λ, multiplied by the (Palm‑)average time a customer spends in the system, W; 
 >
-> or expressed algebraically: **L = > λW**.
+> or expressed algebraically: **L = λW**.
 
+Here is a practical example with the Java SDK. Let's say we have a steady arrival rate `λ` of 1000 requests per second and we know that a request takes 1ms to be completed (our `W`) we can assert that we will have an average of 1 request being processed at any point in time in the Java SDK.
 
+Now in practice what this means that any given system you deploy into production has a fixed `L` which is determined by lots of factors (hardware, software, application code,...). Also, your processing time is more or less static (of course it can vary slightly because of networking blips and others, but in a stable system these kinds of metrics should be stable). The one thing you very often can't determine is the arrival rate. If you turn the formula around you can easily calculate your maximum arrival rate that your system is able to handle, and if you run over that limit you are running an unstable system which is very likely to not perform within the needed SLAs.
+
+> Your system capacity divided by the time it takes to handle requests gives you a maximum arrival rate that still
+> keeps the system stable.
+>
+> or expressed algebraically: **λ = L/W**
