@@ -38,3 +38,9 @@ Here is a simplified model of how the Couchbase Java SDK works internally (speci
 The most important part is the `Request RingBuffer` at the very top. It works like a bounded queue and in addition  it pools objects of a fixed size for greater GC efficiency. If you want to learn more about the details you can check out the [Disruptor documentation](https://lmax-exchange.github.io/disruptor/).
 
 The RingBuffer has a fixed size which is around 16k by default and you can tune it on the `CouchbaseEnvironment` class. Your application layer is pushing operations into one side of the RingBuffer, filling it up. On the other side the Locator logic pulls data out of the RingBuffer (potentially in batches) and sends it down to the IO layer. Once a response arrives we are taking it off the IO layer, pushing it into another RingBuffer (to again decouple the IO layer from the actual application execution threads) and then completing the `Observable`.
+
+Here is where Little's Law greets us again. If your application layer pushes requests (for whatever reason) faster into the RingBuffer than the Locator logic can take it out, something needs to happen. One way would be to just let a queue growing, but as I said before it's not the best idea. So instead, once the RingBuffer is full instead of queueing it somewhere else the `Observable` will be immediately errored with a `BackpressureException`. There you have it. The SDK is signalling you:
+
+> The arrival rate of incoming request is greater than the processing time, please consider doing something else with them.
+
+Instead of giving all requests a bad experience (latency), we better fail some of them quickly and serve the others well too.
