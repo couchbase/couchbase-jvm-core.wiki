@@ -7,5 +7,7 @@ In every system you have queues, and in practice there is not much you can do ab
 
 A theorem stated by [John Little](http://en.wikipedia.org/wiki/John_Little_(academic)), commonly referred to as [Little's Law](http://en.wikipedia.org/wiki/Little%27s_law) states:
 
-> The long-term average number of customers in a stable system L is equal to the long-term average effective arrival > rate, λ, multiplied by the (Palm‑)average time a customer spends in the system, W; or expressed algebraically: L = > λW.
+> The long-term average number of customers in a stable system L is equal to the long-term average effective arrival > rate, λ, multiplied by the (Palm‑)average time a customer spends in the system, W; 
+>
+> or expressed algebraically: `L = > λW`.
 
