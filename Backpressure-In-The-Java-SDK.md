@@ -35,6 +35,6 @@ Here is a simplified model of how the Couchbase Java SDK works internally (speci
 
 ![core architecture short](https://cloud.githubusercontent.com/assets/29086/6808548/7ef27aaa-d24c-11e4-8c95-d1f0c51b3c82.png)
 
-The most important part is the `RingBuffer` at the very top. It works very much like a bounded queue, but it reuses pooled objects of a fixed size for greater GC efficiency. If you want to learn more about the details you can check out the [Disruptor documentation](https://lmax-exchange.github.io/disruptor/).
+The most important part is the `Request RingBuffer` at the very top. It works like a bounded queue and in addition  it pools objects of a fixed size for greater GC efficiency. If you want to learn more about the details you can check out the [Disruptor documentation](https://lmax-exchange.github.io/disruptor/).
 
-The RingBuffer has a fixed size, by default it is around 16k and optionally tuneable through the `CouchbaseEnvironment`.
+The RingBuffer has a fixed size which is around 16k by default and you can tune it on the `CouchbaseEnvironment` class. Your application layer is pushing operations into one side of the RingBuffer, filling it up. On the other side the Locator logic pulls data out of the RingBuffer (potentially in batches) and sends it down to the IO layer. Once a response arrives we are taking it off the IO layer, pushing it into another RingBuffer (to again decouple the IO layer from the actual application execution threads) and then completing the `Observable`.
