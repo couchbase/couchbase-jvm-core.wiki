@@ -1,3 +1,5 @@
+*This is a work in progress*
+
 More and more people are running into a `BackpressureException` raised by the Java SDK and there has been some confusion on why it is returned and what impact it has on their system. This post will first introduce some fundamental architectural concepts and then will show you how to deal with such an exception the right way.
 
 Let's first start with fundamentals and even some math. Don't worry, it's not that bad.
