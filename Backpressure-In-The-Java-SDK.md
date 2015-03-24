@@ -44,3 +44,7 @@ Here is where Little's Law greets us again. If your application layer pushes req
 > The arrival rate of incoming request is greater than the processing time, please consider doing something else with them.
 
 Instead of giving all requests a bad experience (latency), we better fail some of them quickly and serve the others well too.
+
+Now the next question is: what should you do when you see such an exception?
+
+# Reacting to a BackpressureException
