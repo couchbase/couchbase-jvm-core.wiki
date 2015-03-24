@@ -34,6 +34,7 @@ With that knowledge you are now equipped to learn more about the SDK architectur
 Here is a simplified model of how the Couchbase Java SDK works internally (specifically this is part of the `core-io` package):
 
 
+
 The most important part is the `RingBuffer` at the very top. It works very much like a bounded queue, but it reuses pooled objects of a fixed size for greater GC efficiency. If you want to learn more about the details you can check out the [Disruptor documentation](https://lmax-exchange.github.io/disruptor/).
 
 The RingBuffer has a fixed size, by default it is around 16k and optionally tuneable through the `CouchbaseEnvironment`.
