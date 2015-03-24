@@ -24,4 +24,6 @@ So if we have determined that requests take 500ms to process and we can have 100
 
 Now when you are running into this condition you have two options: accept the request and form a queue or immediately reject the request. If you are deciding to queue up request and your arrival rate outpaces the processing time for a longer period, the queue will keep growing. Here is the problem with it:
 
-The calling system has no idea that a queue has been forming and it will see longer and longer response times. 
+The calling system has no idea that a queue is been forming and it will see longer and longer response times. As it turns out, in general the caller has a much clearer picture of what it is expecting and in which timeframe it needs a response. So it always better to push back very quickly and give the caller the opportunity to either retry or fail as well and therefore propagate the error to its caller.
+
+If you think about it for some time, it's quite natural. Imagine it is quite late in the day and you suddenly remember that you need to send a letter (like, a real one on paper). You know that the post office is still open for 20 minutes, but it's okay since it's only a 5 minute walk. As you approach the post office you see that a long queue has been formed inside and you immediately see you're not going to get served until the post office closes. Would you queue nonetheless or just give up and retry tomorrow?
