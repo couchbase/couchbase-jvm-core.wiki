@@ -48,3 +48,4 @@ Instead of giving all requests a bad experience (latency), we better fail some o
 Now the next question is: what should you do when you see such an exception?
 
 # Handling a BackpressureException
+todo: recommendations here fail fast/ intelligent retry with backoff (linear, fixed, exponential with ceilings,..)
