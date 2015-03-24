@@ -9,5 +9,5 @@ A theorem stated by [John Little](http://en.wikipedia.org/wiki/John_Little_(acad
 
 > The long-term average number of customers in a stable system L is equal to the long-term average effective arrival > rate, λ, multiplied by the (Palm‑)average time a customer spends in the system, W; 
 >
-> or expressed algebraically: `L = > λW`.
+> or expressed algebraically: *L = > λW*.
 
