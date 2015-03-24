@@ -28,6 +28,12 @@ The calling system has no idea that a queue is been forming and it will see long
 
 If you think about it for some time, it's quite natural. Imagine it is quite late in the day and you suddenly remember that you need to send a letter (like, a real one on paper). You know that the post office is still open for 20 minutes, but it's okay since it's only a 5 minute walk. As you approach the post office you see that a long queue has been formed inside and you immediately see you're not going to get served until the post office closes. Would you queue nonetheless or just give up and retry tomorrow?
 
-With that knowledge you are now equipped to learn about the SDK architecture.
+With that knowledge you are now equipped to learn more about the SDK architecture.
 
-# 
+# The Request RingBuffer and it's Impact
+Here is a simplified model of how the Couchbase Java SDK works internally (specifically this is part of the `core-io` package):
+
+
+The most important part is the `RingBuffer` at the very top. It works very much like a bounded queue, but it reuses pooled objects of a fixed size for greater GC efficiency. If you want to learn more about the details you can check out the [Disruptor documentation](https://lmax-exchange.github.io/disruptor/).
+
+The RingBuffer has a fixed size, by default it is around 16k and optionally tuneable through the `CouchbaseEnvironment`.
